@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Language Translation Tool | CodeAlpha</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <i class="fa-solid fa-language logo-icon"></i>
+          <span class="logo-text">LinguaSwift</span>
+        </div>
+        <p class="header-subtitle">Powered by MyMemory &middot; 70+ Languages</p>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CARD =================== -->
+    <main class="main-container">
+      <div class="card">
+
+        <!-- Language selector row -->
+        <div class="lang-row">
+
+          <div class="lang-group">
+            <label for="sourceLang" class="lang-label">Translate From</label>
+            <div class="select-wrapper">
+              <select id="sourceLang" class="lang-select"></select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+          </div>
+
+          <button id="swapBtn" class="swap-btn" title="Swap languages" aria-label="Swap languages">
+            <i class="fa-solid fa-right-left"></i>
+          </button>
+
+          <div class="lang-group">
+            <label for="targetLang" class="lang-label">Translate To</label>
+            <div class="select-wrapper">
+              <select id="targetLang" class="lang-select"></select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Text panels -->
+        <div class="panels-row">
+
+          <!-- Source panel -->
+          <div class="panel source-panel">
+            <div class="panel-header">
+              <span class="panel-title">Source Text</span>
+              <span id="charCount" class="char-count">0 / 5000</span>
+            </div>
+            <textarea
+              id="sourceText"
+              class="text-area"
+              placeholder="Enter or paste text here…"
+              maxlength="5000"
+              aria-label="Source text"
+              spellcheck="true"
+            ></textarea>
+            <div class="panel-footer">
+              <button id="clearBtn" class="icon-btn" title="Clear">
+                <i class="fa-solid fa-trash-can"></i>
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Arrow divider (hidden on mobile) -->
+          <div class="arrow-divider" aria-hidden="true">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+          <!-- Output panel -->
+          <div class="panel target-panel">
+            <div class="panel-header">
+              <span class="panel-title">Translation</span>
+            </div>
+
+            <!-- Loading spinner -->
+            <div id="loadingIndicator" class="loading-indicator hidden" aria-live="polite">
+              <div class="spinner"></div>
+              <span>Translating…</span>
+            </div>
+
+            <!-- Error message -->
+            <div id="errorMessage" class="error-message hidden" role="alert">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <span id="errorText"></span>
+            </div>
+
+            <!-- Translated output -->
+            <div
+              id="translatedText"
+              class="text-area output-area"
+              aria-label="Translated text"
+              aria-live="polite"
+              role="region"
+            >
+              <span class="placeholder-text">Translation will appear here…</span>
+            </div>
+
+            <div class="panel-footer">
+              <button id="copyBtn" class="icon-btn" title="Copy translation" disabled>
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Translate button -->
+        <div class="action-row">
+          <button id="translateBtn" class="translate-btn">
+            <i class="fa-solid fa-bolt"></i>
+            Translate
+          </button>
+        </div>
+
+      </div><!-- /.card -->
+    </main>
+
+    <!-- ==================== FOOTER ===================== -->
+    <footer class="footer">
+      <p>
+        CodeAlpha AI Internship &mdash; Task 1 &nbsp;|&nbsp;
+        Translation by
+        <a href="https://mymemory.translated.net" target="_blank" rel="noopener">MyMemory</a>
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
